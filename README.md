@@ -1,5 +1,7 @@
 # Client Workboard
 
+[![Verify Client Workboard](https://github.com/Daniel349167/client-workboard-laravel-vue/actions/workflows/verify.yml/badge.svg)](https://github.com/Daniel349167/client-workboard-laravel-vue/actions/workflows/verify.yml)
+
 Full Stack task and operations dashboard built with Laravel, Vue 3 and TailwindCSS.
 
 The project is split into two apps:
