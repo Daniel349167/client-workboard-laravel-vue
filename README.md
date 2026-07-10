@@ -11,6 +11,8 @@ The project is split into two apps:
 
 It is designed as a portfolio project for reviewing real product work: authentication, API boundaries, business rules, tests, frontend state and a reproducible local setup.
 
+![Client Workboard dashboard with authenticated task metrics](docs/client-workboard-dashboard.png)
+
 ## Stack
 
 - PHP 8.2, Laravel 10
