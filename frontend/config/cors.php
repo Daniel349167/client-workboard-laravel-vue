@@ -19,7 +19,8 @@ return [
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => ['*'],
+    // This application exposes no local API routes; deny cross-origin API access by default.
+    'allowed_origins' => [],
 
     'allowed_origins_patterns' => [],
 

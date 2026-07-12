@@ -4,8 +4,10 @@ REST API for a small operations workboard. It issues JWT tokens, keeps every tas
 
 ## What it demonstrates
 
-- Laravel 10 REST endpoints with JSON responses.
+- Laravel 12 REST endpoints with JSON responses.
 - JWT authentication using `tymon/jwt-auth`.
+- Per-email/IP login throttling, per-IP registration throttling and 12-character strong-password validation.
+- Environment-driven CORS allowlisting instead of a wildcard origin.
 - Form Request validation and consistent API resources.
 - Ownership checks built into every task query.
 - Filterable task list, dashboard metrics and state transitions.
@@ -49,10 +51,13 @@ The seeded account is `demo@example.com` / `password`.
 
 Protected requests require `Authorization: Bearer <token>`. The list supports `status`, `priority` and `search` query filters.
 
+New passwords require at least 12 characters with upper- and lowercase letters, a number and a symbol. `CORS_ALLOWED_ORIGINS` is a comma-separated list and defaults to the local web client. JWT access tokens expire after 60 minutes unless `JWT_TTL` is changed.
+
 ## Verify
 
 ```bash
 php artisan test
+composer audit
 ```
 
-The test suite covers registration, login, task ownership, filters, creation, dashboard counts and the completed-task rule.
+The test suite covers password policy, login throttling, CORS allowlisting, JWT invalidation, registration, login, direct and list-level task ownership, filters, creation, dashboard counts and the completed-task rule.

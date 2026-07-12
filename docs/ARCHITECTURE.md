@@ -27,7 +27,7 @@ SQLite database
 ## Frontend Responsibilities
 
 - Render login, dashboard and task list workflows.
-- Store the current token in local storage for the demo session.
+- Store the current token in `sessionStorage` so closing the tab ends the demo session.
 - Attach the bearer token to every API call.
 - Keep filters reflected in API query parameters.
 - Clear session state on logout or invalid API responses.

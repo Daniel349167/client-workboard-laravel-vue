@@ -62,6 +62,23 @@ class TaskApiTest extends TestCase
         ]);
     }
 
+    public function test_user_cannot_read_update_or_delete_another_users_task(): void
+    {
+        $user = User::factory()->create();
+        $otherTask = Task::factory()->for(User::factory())->create();
+
+        $this->actingAs($user, 'api')->getJson("/api/tasks/{$otherTask->id}")->assertNotFound();
+        $this->actingAs($user, 'api')->putJson("/api/tasks/{$otherTask->id}", [
+            'title' => 'Unauthorized update',
+        ])->assertNotFound();
+        $this->actingAs($user, 'api')->deleteJson("/api/tasks/{$otherTask->id}")->assertNotFound();
+
+        $this->assertDatabaseHas('tasks', [
+            'id' => $otherTask->id,
+            'title' => $otherTask->title,
+        ]);
+    }
+
     public function test_done_task_cannot_be_edited_or_changed_status(): void
     {
         $user = User::factory()->create();

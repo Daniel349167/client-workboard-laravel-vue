@@ -4,15 +4,15 @@ Vue 3 and Inertia client for the Client Workboard API. It gives a signed-in user
 
 ## Stack
 
-- Laravel 10 and Inertia.js for server-rendered routes.
+- Laravel 12 and Inertia.js for server-rendered routes.
 - Vue 3 composition API for the interface.
 - Tailwind CSS for responsive visual treatment.
-- Axios for the separately deployed REST API.
-- Local storage for the short-lived demo JWT.
+- Axios for the separately deployed REST API and Vite 7 for production builds.
+- Session storage for the short-lived demo JWT, so closing the tab ends the local browser session.
 
 ## Run locally
 
-The API must be available at `http://127.0.0.1:8000` first.
+Node.js 20.19+ or 22.12+ is required by Vite 7. The API must be available at `http://127.0.0.1:8000` first.
 
 ```bash
 composer install
@@ -34,11 +34,13 @@ Use `demo@example.com` / `password` after seeding the API.
 - Filter tasks by status, priority and free-text search.
 - Create an item with due date, priority and context.
 - Advance pending work to in-progress, then complete it.
-- Clear the local token on logout or expired API sessions.
+- Clear both current and legacy browser tokens on logout or expired API sessions.
 
 ## Verify
 
 ```bash
 npm run build
 php artisan test
+npm audit
+composer audit
 ```
